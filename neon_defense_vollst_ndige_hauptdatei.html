@@ -1,0 +1,273 @@
+<!-- ... existing code ... -->
+    <div id="main-menu" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950">
+        <div class="w-full max-w-2xl space-y-5">
+            <div class="flex items-center justify-between text-xs">
+                <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-black tracking-wider">⚡ NEON DEFENSE PLAYABLE WEB</span>
+                <button id="btn-open-help" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-slate-200 transition">📖 Spielhilfe</button>
+            </div>
+            <div class="text-center space-y-1">
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
+                    NEON DEFENSE
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Konto: <span id="menu-player-name" class="text-cyan-300 font-bold">Gast</span> •
+                    Kristalle: <span id="menu-crystals" class="text-fuchsia-300 font-bold">0 ✦</span> •
+                    Rekord: Welle <span id="menu-best-wave" class="text-amber-300 font-bold">0</span>/100
+                </p>
+            </div>
+
+            <!-- Start-Ansicht -->
+            <div id="menu-view-home" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-2xl backdrop-blur">
+                <button data-open-view="difficulty" class="sm:col-span-2 py-3.5 px-6 rounded-2xl font-black text-lg bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-400 text-slate-950 shadow-lg hover:brightness-110 transition">
+                    ▶ Neues Spiel
+                </button>
+                <button data-open-view="load" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    💾 Spielstand laden
+                </button>
+                <button data-open-view="multiplayer" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    🤝 Mehrspieler
+                </button>
+                <button data-open-view="friends" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    👥 Freunde (<span id="home-friends-count">0</span>)
+                </button>
+                <button data-open-view="shop" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 transition">
+                    🛒 Cyber-Shop
+                </button>
+                <button data-open-view="codes" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    🎟 Codes einlösen
+                </button>
+                <button data-open-view="wheel" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black transition">
+                    🎡 Glücksrad
+                </button>
+                <button data-open-view="skins" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-rose-600 to-pink-600 transition">
+                    🎨 Turm-Skins
+                </button>
+                <button data-open-view="leaderboard" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    🏆 Rangliste
+                </button>
+                <button data-open-view="games" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    🎮 Weitere Spiele
+                </button>
+                <button data-open-view="account" class="py-3 px-4 rounded-2xl font-extrabold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    👤 Konto (<span id="home-account-name">Gast</span>) • Lokal
+                </button>
+                <button data-open-view="battlepass" class="sm:col-span-2 py-3 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-500 transition">
+                    🎖 Battlepass &amp; Quests
+                </button>
+                <button id="btn-open-admin-view" data-open-view="admin" class="hidden sm:col-span-2 py-3 px-4 rounded-2xl font-extrabold text-xs bg-rose-950/90 hover:bg-rose-900 border border-rose-500/60 text-rose-200 transition">
+                    🛡 Admin-Panel
+                </button>
+            </div>
+
+            <!-- Schwierigkeitsgrad wählen -->
+            <div id="menu-view-difficulty" class="hidden bg-slate-900/90 border border-cyan-500/40 rounded-3xl p-6 shadow-2xl space-y-4">
+                <h2 class="text-2xl font-black text-cyan-300">Schwierigkeitsgrad wählen</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <button data-diff="easy" class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 hover:bg-emerald-900/60 text-left space-y-1 transition">
+                        <div class="text-base font-black text-emerald-300">Leicht</div>
+                        <div>Start-Gold: ◈ 260</div>
+                        <div>Leben: 30 HP</div>
+                    </button>
+                    <button data-diff="normal" class="p-4 rounded-2xl bg-cyan-950/60 border border-cyan-500/50 hover:bg-cyan-900/60 text-left space-y-1 transition">
+                        <div class="text-base font-black text-cyan-300">Normal</div>
+                        <div>Start-Gold: ◈ 200</div>
+                        <div>Leben: 20 HP</div>
+                    </button>
+                    <button data-diff="hard" class="p-4 rounded-2xl bg-rose-950/60 border border-rose-500/50 hover:bg-rose-900/60 text-left space-y-1 transition">
+                        <div class="text-base font-black text-rose-300">Schwer</div>
+                        <div>Start-Gold: ◈ 160</div>
+                        <div>Leben: 15 HP</div>
+                    </button>
+                </div>
+                <button data-back-menu class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">← Zurück</button>
+            </div>
+
+            <!-- Spielstände -->
+<!-- ... existing code ... -->
+            <!-- Konto & Geräte-Sync -->
+            <div id="menu-view-account" class="hidden bg-slate-900/90 border border-cyan-500/40 rounded-3xl p-6 shadow-2xl space-y-4 text-xs">
+                <h2 class="text-2xl font-black text-cyan-300">👤 Konto &amp; Geräte-Sync</h2>
+                <p class="text-slate-400">Lege deinen Spielernamen fest und nutze deinen Sync-Schlüssel, um Konto, Fortschritt &amp; Freunde auf anderen Geräten abzugleichen.</p>
+                <div class="space-y-2">
+                    <input id="account-name-input" type="text" placeholder="Spielername..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700" />
+                    <button id="btn-account-login" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold">Anmelden &amp; Synchronisieren</button>
+                    <div class="flex gap-2">
+                        <button id="btn-copy-sync" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">Sync-Code kopieren</button>
+                        <button id="btn-load-sync" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">Sync-Code laden</button>
+                    </div>
+                    <input id="sync-code-input" type="text" placeholder="Sync-Code hier einfügen..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-[11px]" />
+                    <div id="account-feedback" class="text-emerald-300 min-h-[1rem]"></div>
+                </div>
+                <div class="pt-2 border-t border-slate-800">
+                    <div class="font-bold text-slate-300 mb-1">Bekannte Konten auf diesem Gerät:</div>
+                    <div id="known-accounts-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <button data-back-menu class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">← Zurück</button>
+            </div>
+
+            <!-- Admin-Einstellungen -->
+            <div id="menu-view-admin" class="hidden bg-slate-900/90 border border-rose-500/50 rounded-3xl p-6 shadow-2xl space-y-4 text-xs">
+                <h2 class="text-2xl font-black text-rose-300">🛡 Admin-Panel</h2>
+                <div class="p-3 rounded-2xl bg-slate-950 border border-rose-500/40 space-y-2">
+                    <input id="gift-target-player" type="text" placeholder="Ziel-Spielername (für Geschenke)..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700" />
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btn-admin-crystals" class="px-3 py-2 rounded-xl bg-purple-600 font-bold">+ Kristalle</button>
+                        <button id="btn-gift-spin" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-black">+1 Glücksrad-Spin</button>
+                        <button id="btn-gift-potion" class="px-3 py-2 rounded-xl bg-emerald-600 font-bold">+1 Münztrank</button>
+                        <button id="btn-gift-boosts" class="px-3 py-2 rounded-xl bg-sky-600 font-bold">+1 Nuke &amp; Freeze</button>
+                        <button id="btn-gift-passes" class="px-3 py-2 rounded-xl bg-fuchsia-600 font-bold">Alle Gamepasses</button>
+                        <button id="btn-gift-adminskin" class="px-3 py-2 rounded-xl bg-rose-600 font-bold">✨ Exklusiven Admin-Skin schenken</button>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800 space-y-2">
+                        <div class="font-black text-amber-300">Globale Events (für alle Spieler)</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="btn-event-money" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 font-bold">2x Money</button>
+                            <button id="btn-event-damage" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 font-bold">2x Damage</button>
+                            <button id="btn-event-spin-all" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-black">+1 Spin alle</button>
+                        </div>
+                    </div>
+                    <div id="admin-status" class="text-cyan-300"></div>
+                </div>
+                <button data-back-menu class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">← Zurück</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spielhilfe Modal -->
+    <div id="help-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-cyan-500/40 rounded-3xl p-6 space-y-4 text-xs shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-black text-cyan-300">📖 Spielhilfe</h2>
+                <button id="btn-close-help" class="px-2.5 py-1 rounded-lg bg-slate-800 font-bold">✕</button>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Baue Türme, Mauern (mit R drehbar) und Stachel-Fallen, um alle 100 Wellen abzuwehren.</p>
+            <p class="text-slate-300 leading-relaxed">Im Cyber-Shop schaltest du Gamepasses, aktive Boosts (Atombombe &amp; Frozen), Tränke und Skill-Tree-Upgrades frei – oder verschenkst Items an Freunde.</p>
+            <p class="text-slate-300 leading-relaxed">Über Mehrspieler und Freunde kannst du Räume hosten, beitreten und Freunde direkt einladen.</p>
+            <button id="btn-help-play" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black">Jetzt spielen</button>
+        </div>
+    </div>
+
+    <!-- Spiel-Ansicht -->
+    <div id="game-screen" class="hidden min-h-screen flex flex-col">
+        <header class="w-full px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2 font-bold">
+                <button id="btn-back-to-menu" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700">☰ Menü</button>
+                <span class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-rose-500/40 text-rose-300">❤️ <span id="hud-lives">20</span>/<span id="hud-max-lives">20</span></span>
+                <span class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-amber-500/40 text-amber-300">◈ <span id="hud-gold">200</span></span>
+                <span class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-cyan-500/40 text-cyan-300">Welle <span id="hud-wave">0</span>/100</span>
+                <span class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-fuchsia-500/40 text-fuchsia-300">✦ <span id="hud-crystals">0</span></span>
+                <span class="px-2.5 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">2x Gold: <span id="hud-2xgold">0</span>s</span>
+                <span class="px-2.5 py-1.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300">2x DMG: <span id="hud-2xdmg">0</span>s</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-use-potion" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 font-bold">🧪 Münztrank (<span id="hud-potions">0</span>)</button>
+                <button id="btn-use-freeze" class="px-2.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 font-bold">❄ Freeze (<span id="hud-freeze">0</span>)</button>
+                <button id="btn-use-nuke" class="px-2.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 font-bold">☢ Nuke (<span id="hud-nuke">0</span>)</button>
+                <button id="btn-save-run" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">💾</button>
+                <button id="btn-rotate-dir" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold">Mauer drehen (R)</button>
+                <button id="btn-speed" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">1x</button>
+                <button id="btn-start-wave" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black">▶ Welle starten</button>
+            </div>
+        </header>
+<!-- ... existing code ... -->
+        document.getElementById('btn-open-help').onclick = () => document.getElementById('help-modal').classList.remove('hidden');
+        document.getElementById('btn-close-help').onclick = () => document.getElementById('help-modal').classList.add('hidden');
+        document.getElementById('btn-help-play').onclick = () => {
+            document.getElementById('help-modal').classList.add('hidden');
+            document.querySelectorAll('[id^="menu-view-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('menu-view-difficulty').classList.remove('hidden');
+        };
+
+        document.querySelectorAll('[data-diff]').forEach(btn => {
+            btn.onclick = () => {
+                const d = btn.dataset.diff;
+                if (d === 'easy') { state.gold = 260; state.lives = 30; }
+                else if (d === 'hard') { state.gold = 160; state.lives = 15; }
+                else { state.gold = 200; state.lives = 20; }
+                document.getElementById('main-menu').classList.add('hidden');
+                document.getElementById('game-screen').classList.remove('hidden');
+                resizeCanvas();
+                updateAllUI();
+            };
+        });
+
+        document.getElementById('btn-account-login').onclick = () => {
+            const name = document.getElementById('account-name-input').value.trim();
+            if (!name) return;
+            meta.playerName = name;
+            saveMeta();
+            pollCloudGifts();
+            document.getElementById('account-feedback').textContent = `Angemeldet als ${name}!`;
+            updateAllUI();
+        };
+        document.getElementById('btn-copy-sync').onclick = () => {
+            const code = btoa(unescape(encodeURIComponent(JSON.stringify(meta))));
+            const inp = document.getElementById('sync-code-input');
+            inp.value = code;
+            inp.select();
+            document.execCommand('copy');
+            document.getElementById('account-feedback').textContent = 'Sync-Code in die Zwischenablage kopiert!';
+        };
+        document.getElementById('btn-load-sync').onclick = () => {
+            try {
+                const decoded = JSON.parse(decodeURIComponent(escape(atob(document.getElementById('sync-code-input').value.trim()))));
+                meta = { ...meta, ...decoded };
+                saveMeta();
+                document.getElementById('account-feedback').textContent = 'Sync-Code erfolgreich geladen!';
+                updateAllUI();
+            } catch {
+                document.getElementById('account-feedback').textContent = 'Ungültiger Sync-Code.';
+            }
+        };
+
+        document.getElementById('btn-gift-potion').onclick = () => {
+            meta.potions.coin = (meta.potions.coin || 0) + 1;
+            saveMeta();
+            document.getElementById('admin-status').textContent = '+1 Münztrank hinzugefügt!';
+            updateAllUI();
+        };
+        document.getElementById('btn-gift-boosts').onclick = () => {
+            meta.boosts.nuke = (meta.boosts.nuke || 0) + 1;
+            meta.boosts.freeze = (meta.boosts.freeze || 0) + 1;
+            saveMeta();
+            document.getElementById('admin-status').textContent = '+1 Nuke & Freeze hinzugefügt!';
+            updateAllUI();
+        };
+        document.getElementById('btn-gift-passes').onclick = () => {
+            if (!meta.gamepasses.includes('double_gold')) meta.gamepasses.push('double_gold');
+            saveMeta();
+            document.getElementById('admin-status').textContent = 'Alle Gamepasses freigeschaltet!';
+            updateAllUI();
+        };
+        document.getElementById('btn-gift-adminskin').onclick = () => {
+            if (!meta.unlockedSkins.includes('crimson')) meta.unlockedSkins.push('crimson');
+            meta.equippedSkin = 'crimson';
+            saveMeta();
+            document.getElementById('admin-status').textContent = 'Exklusiver Admin-Skin aktiviert!';
+            updateAllUI();
+        };
+        document.getElementById('btn-event-money').onclick = () => {
+            document.getElementById('hud-2xgold').textContent = '60';
+            document.getElementById('admin-status').textContent = 'Globales Event: 2x Money gestartet (60s)!';
+        };
+        document.getElementById('btn-event-damage').onclick = () => {
+            document.getElementById('hud-2xdmg').textContent = '60';
+            document.getElementById('admin-status').textContent = 'Globales Event: 2x Damage gestartet (60s)!';
+        };
+        document.getElementById('btn-event-spin-all').onclick = () => {
+            meta.bonusWheelSpins++;
+            saveMeta();
+            document.getElementById('admin-status').textContent = '+1 Spin an alle vergeben!';
+            updateAllUI();
+        };
+<!-- ... existing code ... -->
+            document.getElementById('menu-player-name').textContent = meta.playerName;
+            document.getElementById('home-account-name').textContent = meta.playerName;
+            document.getElementById('home-friends-count').textContent = meta.friends.length;
+            document.getElementById('menu-crystals').textContent = `${meta.crystals} ✦`;
+            document.getElementById('menu-best-wave').textContent = meta.bestWave;
+            document.getElementById('hud-gold').textContent = state.gold;
+            document.getElementById('hud-lives').textContent = state.lives;
+            document.getElementById('hud-max-lives').textContent = getPortalMaxHp();
+            document.getElementById('hud-wave').textContent = state.wave;
+<!-- ... existing code ... -->
